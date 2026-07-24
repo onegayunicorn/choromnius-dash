@@ -7,51 +7,53 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val QuantumDarkColorScheme = darkColorScheme(
-  primary = QuantumCyan,
-  onPrimary = Color.Black,
-  primaryContainer = Color(0xFF00363A),
-  onPrimaryContainer = QuantumCyan,
+private val HighDensityDarkColorScheme = darkColorScheme(
+  primary = HighDensityDarkPrimary,
+  onPrimary = HighDensityDarkOnPrimary,
+  primaryContainer = HighDensityDarkPrimaryContainer,
+  onPrimaryContainer = HighDensityDarkPrimary,
   secondary = QuantumViolet,
   onSecondary = Color.White,
   secondaryContainer = Color(0xFF3C096C),
   onSecondaryContainer = Color(0xFFE0AAFF),
-  tertiary = QuantumEmerald,
+  tertiary = QuantumCyan,
   onTertiary = Color.Black,
   tertiaryContainer = Color(0xFF004D40),
-  onTertiaryContainer = QuantumEmerald,
-  background = QuantumVoidDark,
-  onBackground = OnQuantumDark,
-  surface = QuantumSurfaceDark,
-  onSurface = OnQuantumDark,
-  surfaceVariant = QuantumSurfaceVariantDark,
-  onSurfaceVariant = OnQuantumSecondaryDark,
-  outline = QuantumBorderDark
+  onTertiaryContainer = QuantumCyan,
+  background = HighDensityDarkBackground,
+  onBackground = Color(0xFFE6E1E5),
+  surface = HighDensityDarkSurface,
+  onSurface = Color(0xFFE6E1E5),
+  surfaceVariant = HighDensityDarkSurfaceVariant,
+  onSurfaceVariant = Color(0xFFCAC4D0),
+  outline = HighDensityDarkOutline
 )
 
-private val QuantumLightColorScheme = lightColorScheme(
-  primary = Color(0xFF006978),
-  onPrimary = Color.White,
-  primaryContainer = Color(0xFFE0F7FA),
-  secondary = Color(0xFF7B1FA2),
+private val HighDensityLightColorScheme = lightColorScheme(
+  primary = HighDensityPrimary,
+  onPrimary = HighDensityOnPrimary,
+  primaryContainer = HighDensityPrimaryContainer,
+  onPrimaryContainer = HighDensityOnPrimaryContainer,
+  secondary = HighDensitySecondary,
   onSecondary = Color.White,
-  secondaryContainer = Color(0xFFF3E5F5),
-  tertiary = Color(0xFF00796B),
-  background = Color(0xFFF8FAFC),
-  onBackground = Color(0xFF0F172A),
-  surface = Color(0xFFFFFFFF),
-  onSurface = Color(0xFF0F172A),
-  surfaceVariant = Color(0xFFF1F5F9),
-  onSurfaceVariant = Color(0xFF475569),
-  outline = Color(0xFFCBD5E1)
+  secondaryContainer = HighDensitySecondaryContainer,
+  onSecondaryContainer = HighDensityOnSecondaryContainer,
+  tertiary = HighDensityTertiary,
+  background = HighDensityBackground,
+  onBackground = HighDensityOnBackground,
+  surface = HighDensitySurface,
+  onSurface = HighDensityOnSurface,
+  surfaceVariant = HighDensitySurfaceVariant,
+  onSurfaceVariant = HighDensityOnSurfaceVariant,
+  outline = HighDensityOutline
 )
 
 @Composable
 fun ChoromniusTheme(
-  darkTheme: Boolean = true, // Default to dark sovereign cyber theme for Choromnius
+  darkTheme: Boolean = true,
   content: @Composable () -> Unit,
 ) {
-  val colorScheme = if (darkTheme) QuantumDarkColorScheme else QuantumLightColorScheme
+  val colorScheme = if (darkTheme) HighDensityDarkColorScheme else HighDensityLightColorScheme
 
   MaterialTheme(
     colorScheme = colorScheme,
@@ -59,4 +61,5 @@ fun ChoromniusTheme(
     content = content
   )
 }
+
 

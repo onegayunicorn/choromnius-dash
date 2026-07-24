@@ -13,6 +13,9 @@ import com.example.data.model.MonorepoPackage
 import com.example.data.model.QuantumState
 import com.example.data.model.TelemetryLog
 import com.example.data.repository.ChoromniusRepository
+import com.example.data.sigil.ForgedSigil
+import com.example.data.sigil.SigilForgeEngine
+import com.example.data.sigil.TimelineEntry
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,6 +30,7 @@ enum class AppTab(val title: String) {
     ENGINES("Engines"),
     MONOREPO("Monorepo"),
     QUANTUM_LAB("Quantum Lab"),
+    SIGILUM("Sigilum"),
     AI_SYNC("AI Sync"),
     OMEGA_DOCS("Omega & Docs")
 }
@@ -36,6 +40,16 @@ class ChoromniusViewModel(application: Application) : AndroidViewModel(applicati
     private val repository = ChoromniusRepository(db.telemetryDao(), db.presetDao())
 
     val selectedTab = MutableStateFlow(AppTab.ENGINES)
+
+    // Sigilum State
+    val selectedPlanet = MutableStateFlow("Sun")
+    private val _currentSigil = MutableStateFlow<ForgedSigil?>(null)
+    val currentSigil: StateFlow<ForgedSigil?> = _currentSigil.asStateFlow()
+
+    val timelineStep = MutableStateFlow(0)
+    val currentPhase = MutableStateFlow("Alpha")
+    private val _timelineHistory = MutableStateFlow<List<TimelineEntry>>(emptyList())
+    val timelineHistory: StateFlow<List<TimelineEntry>> = _timelineHistory.asStateFlow()
 
     // Engines State
     private val _engines = MutableStateFlow(repository.getInitialEngines())
@@ -83,6 +97,9 @@ class ChoromniusViewModel(application: Application) : AndroidViewModel(applicati
     val ecosystemDocs = repository.getEcosystemDocumentation()
 
     init {
+        // Initial sigil forge
+        forgeSigil("Choromnius", "Sun")
+
         // Initialize default telemetry logs into database if empty
         viewModelScope.launch {
             repository.logTelemetry("OMEGA", "Choromnius", "Sovereign Monorepo v4.0.0-AISTUDIO booted.")
@@ -113,7 +130,49 @@ class ChoromniusViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    // Sigilum Actions
+    fun setPlanet(planet: String) {
+        selectedPlanet.value = planet
+        val currentName = _currentSigil.value?.name ?: "Choromnius"
+        forgeSigil(currentName, planet)
+    }
+
+    fun forgeSigil(name: String, planet: String) {
+        val forged = SigilForgeEngine.forgeSigil(name, planet)
+        _currentSigil.value = forged
+
+        val phases = listOf("Alpha", "Beta", "Gamma", "Delta", "Omega")
+        val phase = phases[timelineStep.value % phases.size]
+        currentPhase.value = phase
+
+        val newEntry = TimelineEntry(
+            step = timelineStep.value,
+            phase = phase,
+            resonance = 13.66f,
+            coherence = 0.947f,
+            sigil = forged
+        )
+
+        _timelineHistory.update { listOf(newEntry) + it.take(19) }
+
+        viewModelScope.launch {
+            repository.logTelemetry(
+                level = "OMEGA",
+                engineName = "SigilumForge",
+                message = "Forged Hermetic Sigil '$name' under $planet Kamea (Value=${forged.gematria.standardValue})."
+            )
+        }
+    }
+
+    fun morphTimeline() {
+        timelineStep.value += 1
+        val currentName = _currentSigil.value?.name ?: "Choromnius"
+        val planet = selectedPlanet.value
+        forgeSigil(currentName, planet)
+    }
+
     // Engine Actions
+
     fun toggleEngineState(engineId: String) {
         _engines.update { list ->
             list.map { engine ->

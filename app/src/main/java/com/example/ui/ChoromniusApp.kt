@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Adjust
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,6 +52,7 @@ import com.example.ui.screens.EngineDashboardScreen
 import com.example.ui.screens.MonorepoExplorerScreen
 import com.example.ui.screens.OmegaConsoleAndDocsScreen
 import com.example.ui.screens.QuantumLabScreen
+import com.example.ui.screens.SigilumConsoleScreen
 import com.example.ui.theme.ChoromniusTheme
 import com.example.ui.theme.QuantumCyan
 import com.example.ui.theme.QuantumEmerald
@@ -76,7 +78,7 @@ fun ChoromniusApp(
                                 modifier = Modifier
                                     .size(34.dp)
                                     .clip(CircleShape)
-                                    .border(1.dp, QuantumCyan, CircleShape)
+                                    .border(1.dp, MaterialTheme.colorScheme.primary, CircleShape)
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
@@ -84,7 +86,7 @@ fun ChoromniusApp(
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 fontFamily = FontFamily.Monospace,
-                                color = QuantumCyan
+                                color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Box(
@@ -92,6 +94,7 @@ fun ChoromniusApp(
                                     .clip(RoundedCornerShape(6.dp))
                                     .background(QuantumEmerald.copy(alpha = 0.2f))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    .border(1.dp, QuantumEmerald.copy(alpha = 0.4f), RoundedCornerShape(6.dp))
                             ) {
                                 Text(
                                     text = "v4.0.0",
@@ -112,7 +115,7 @@ fun ChoromniusApp(
             bottomBar = {
                 NavigationBar(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = QuantumCyan,
+                    contentColor = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
                 ) {
                     AppTab.entries.forEach { tab ->
@@ -121,6 +124,7 @@ fun ChoromniusApp(
                             AppTab.ENGINES -> Icons.Default.Memory
                             AppTab.MONOREPO -> Icons.Default.Folder
                             AppTab.QUANTUM_LAB -> Icons.Default.Adjust
+                            AppTab.SIGILUM -> Icons.Default.Key
                             AppTab.AI_SYNC -> Icons.Default.AutoAwesome
                             AppTab.OMEGA_DOCS -> Icons.Default.Terminal
                         }
@@ -133,15 +137,15 @@ fun ChoromniusApp(
                             label = {
                                 Text(
                                     text = tab.title,
-                                    fontSize = 10.sp,
+                                    fontSize = 9.sp,
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
                                 )
                             },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = QuantumCyan,
-                                selectedTextColor = QuantumCyan,
-                                indicatorColor = QuantumCyan.copy(alpha = 0.2f),
+                                selectedIconColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                                indicatorColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                                 unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -160,6 +164,7 @@ fun ChoromniusApp(
                     AppTab.ENGINES -> EngineDashboardScreen(viewModel = viewModel)
                     AppTab.MONOREPO -> MonorepoExplorerScreen(viewModel = viewModel)
                     AppTab.QUANTUM_LAB -> QuantumLabScreen(viewModel = viewModel)
+                    AppTab.SIGILUM -> SigilumConsoleScreen(viewModel = viewModel)
                     AppTab.AI_SYNC -> AISynchronizationScreen(viewModel = viewModel)
                     AppTab.OMEGA_DOCS -> OmegaConsoleAndDocsScreen(viewModel = viewModel)
                 }
@@ -167,3 +172,4 @@ fun ChoromniusApp(
         }
     }
 }
+
