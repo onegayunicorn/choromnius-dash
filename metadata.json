@@ -1,0 +1,6 @@
+{
+  "name": "Choromnius",
+  "description": "Sovereign-grade Quantum Simulation & AI Synchronization Telemetry Console",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
